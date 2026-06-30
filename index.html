@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DriveEase Morocco — Vehicle Rental Tangier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ════════════════════════════════════
+   TOKENS
+════════════════════════════════════ */
+:root {
+  --bg:      #F8FAFC;
+  --bg2:     #FFFFFF;
+  --bg3:     #F1F5F9;
+  --bg4:     #E2E8F0;
+  --ink:     #0D1117;
+  --ink2:    #374151;
+  --ink3:    #64748B;
+  --ink4:    #94A3B8;
+  --steel:   #1E3A5F;
+  --sky:     #2563EB;
+  --sky-light:#EFF6FF;
+  --sky-mid: #BFDBFE;
+  --gold:    #F59E0B;
+  --gold-bg: #FFFBEB;
+  --green:   #16A34A;
+  --green-bg:#F0FDF4;
+  --red:     #DC2626;
+  --red-bg:  #FEF2F2;
+  --amber:   #D97706;
+  --amber-bg:#FFFBEB;
+  --border:  rgba(15,23,42,0.08);
+  --border2: rgba(15,23,42,0.15);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow:    0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+  --radius:  14px;
+  --radius-sm: 8px;
+  --r-pill:  999px;
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'Inter', sans-serif;
+  --transition: 0.18s ease;
+}
+[data-theme="dark"] {
+  --bg:      #080D18;
+  --bg2:     #0F1624;
+  --bg3:     #172035;
+  --bg4:     #1E2A40;
+  --ink:     #F1F5F9;
+  --ink2:    #CBD5E1;
+  --ink3:    #94A3B8;
+  --ink4:    #475569;
+  --steel:   #93C5FD;
+  --sky:     #3B82F6;
+  --sky-light:#0F1F3D;
+  --sky-mid: #1E3A5F;
+  --gold:    #FCD34D;
+  --gold-bg: #1C1100;
+  --green:   #4ADE80;
+  --green-bg:#052E16;
+  --red:     #F87171;
+  --red-bg:  #1F0A0A;
+  --amber:   #FBBF24;
+  --amber-bg:#1C1100;
+  --border:  rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.14);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);min-height:100vh;transition:background var(--transition),color var(--transition);font-size:15px;line-height:1.5;}
+img{display:block;max-width:100%;}
+button,input,select,textarea{font-family:var(--font-body);}
+a{color:inherit;text-decoration:none;}
+
+/* ════════════════════════════════════
+   NAV
+════════════════════════════════════ */
+#topnav {
+  position:sticky;top:0;z-index:200;
+  background:var(--bg2);
+  border-bottom:1px solid var(--border);
+  height:64px;
+  display:flex;align-items:center;
+  padding:0 2rem;
+  gap:1.5rem;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.nav-logo {
+  display:flex;align-items:center;gap:10px;cursor:pointer;
+  font-family:var(--font-display);font-size:1.2rem;font-weight:800;
+  color:var(--steel);letter-spacing:-0.3px;white-space:nowrap;
+}
+[data-theme="dark"] .nav-logo{color:var(--sky);}
+.nav-logo svg{flex-shrink:0;}
+.nav-spacer{flex:1;}
+.nav-links{display:flex;align-items:center;gap:4px;}
+.nav-link {
+  padding:7px 14px;border-radius:var(--radius-sm);font-size:0.85rem;font-weight:500;
+  color:var(--ink3);cursor:pointer;transition:all var(--transition);border:none;background:transparent;
+}
+.nav-link:hover{background:var(--bg3);color:var(--ink);}
+.nav-link.cta{background:var(--sky);color:#fff;font-weight:600;}
+.nav-link.cta:hover{opacity:0.9;}
+.nav-notif-btn {
+  position:relative;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--border2);background:transparent;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  transition:all var(--transition);
+}
+.nav-notif-btn:hover{background:var(--bg3);}
+.notif-dot {
+  position:absolute;top:4px;right:4px;width:9px;height:9px;
+  background:var(--red);border-radius:50%;border:2px solid var(--bg2);
+  display:none;
+}
+.notif-dot.on{display:block;}
+.theme-btn {
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--border2);background:transparent;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  transition:all var(--transition);
+}
+.theme-btn:hover{background:var(--bg3);}
+
+
+/* ════════════════════════════════════
+   VIEWS
+════════════════════════════════════ */
+.view{display:none;}
+.view.active{display:block;}
+
+/* ════════════════════════════════════
+   HERO
+════════════════════════════════════ */
+.hero {
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#0D1F3C 0%,#1E3A5F 55%,#2563EB 100%);
+  color:#fff;padding:5rem 2rem 4.5rem;
+  min-height:440px;display:flex;align-items:center;
+}
+.hero-cityscape {
+  position:absolute;bottom:0;left:0;right:0;height:130px;opacity:0.12;
+}
+.hero-glow {
+  position:absolute;top:-60px;right:-80px;
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(37,99,235,0.4) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-content{position:relative;max-width:620px;}
+.hero-eyebrow {
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);
+  border-radius:var(--r-pill);padding:4px 12px;font-size:0.75rem;font-weight:600;
+  letter-spacing:0.5px;margin-bottom:1.2rem;text-transform:uppercase;
+}
+.hero-title {
+  font-family:var(--font-display);font-size:clamp(2rem,5vw,3.2rem);
+  font-weight:800;line-height:1.1;letter-spacing:-1px;margin-bottom:1rem;
+}
+.hero-title .accent{color:#FCD34D;}
+.hero-sub{font-size:1.05rem;opacity:0.8;line-height:1.65;margin-bottom:2rem;max-width:500px;}
+.hero-cta-row{display:flex;gap:10px;flex-wrap:wrap;}
+.hero-btn {
+  padding:12px 24px;border-radius:var(--radius-sm);border:none;
+  font-size:0.9rem;font-weight:600;cursor:pointer;transition:all var(--transition);
+}
+.hero-btn-primary{background:#fff;color:#1E3A5F;}
+.hero-btn-primary:hover{background:#F1F5F9;}
+.hero-btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.4);}
+.hero-btn-outline:hover{background:rgba(255,255,255,0.1);}
+.hero-stats {
+  display:flex;gap:2rem;margin-top:2.5rem;padding-top:2rem;
+  border-top:1px solid rgba(255,255,255,0.15);
+  flex-wrap:wrap;
+}
+.hero-stat-val{font-family:var(--font-display);font-size:1.6rem;font-weight:800;}
+.hero-stat-lbl{font-size:0.75rem;opacity:0.65;text-transform:uppercase;letter-spacing:0.4px;margin-top:2px;}
+/* car animation */
+.hero-car {
+  position:absolute;right:-30px;bottom:60px;
+  animation:slide-in 1s cubic-bezier(0.16,1,0.3,1) forwards;
+  opacity:0;
+}
+@keyframes slide-in {
+  from{transform:translateX(200px);opacity:0;}
+  to{transform:translateX(0);opacity:0.18;}
+}
+[data-theme="dark"] .hero-car{opacity:0.1;}
+
+/* ════════════════════════════════════
+   TRUST BAR
+════════════════════════════════════ */
+.trust-bar {
+  background:var(--bg2);border-bottom:1px solid var(--border);
+  padding:0.9rem 2rem;display:flex;align-items:center;justify-content:center;
+  gap:2.5rem;flex-wrap:wrap;
+}
+.trust-item {
+  display:flex;align-items:center;gap:7px;
+  font-size:0.8rem;font-weight:500;color:var(--ink3);
+}
+.trust-item svg{color:var(--green);}
+
+/* ════════════════════════════════════
+   SECTION WRAPPER
+════════════════════════════════════ */
+.wrap{max-width:1120px;margin:0 auto;padding:0 2rem;}
+.section-head {
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:1.5rem;flex-wrap:wrap;gap:10px;
+}
+.section-title {
+  font-family:var(--font-display);font-size:1.5rem;font-weight:800;
+  letter-spacing:-0.4px;
+}
+.section-sub{font-size:0.85rem;color:var(--ink3);margin-top:3px;}
+
+/* ════════════════════════════════════
+   FILTER BAR
+════════════════════════════════════ */
+.filter-bar {
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:1.5rem 0 0;
+}
+.f-chip {
+  padding:6px 16px;border-radius:var(--r-pill);
+  border:1.5px solid var(--border2);background:transparent;
+  font-size:0.8rem;font-weight:600;cursor:pointer;
+  color:var(--ink3);transition:all var(--transition);
+}
+.f-chip:hover{border-color:var(--sky);color:var(--sky);}
+.f-chip.on{background:var(--sky);color:#fff;border-color:var(--sky);}
+.search-wrap{margin-left:auto;position:relative;}
+.search-wrap input {
+  padding:7px 14px 7px 36px;border-radius:var(--r-pill);
+  border:1.5px solid var(--border2);background:var(--bg);
+  color:var(--ink);font-size:0.83rem;outline:none;width:200px;
+  transition:border var(--transition);
+}
+.search-wrap input:focus{border-color:var(--sky);}
+.search-wrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink4);}
+
+/* ════════════════════════════════════
+   FLEET GRID
+════════════════════════════════════ */
+.fleet-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+  gap:20px;padding:1.5rem 0 3rem;
+}
+.v-card {
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;cursor:pointer;
+  transition:transform var(--transition),box-shadow var(--transition);
+  position:relative;
+}
+.v-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.v-card-thumb {
+  height:175px;background:linear-gradient(135deg,var(--bg3),var(--bg4));
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.v-card-thumb > div { width:100%;height:100%; }
+.v-card-thumb svg { width:100%;height:100%;display:block; }
+.v-card-cat {
+  position:absolute;top:10px;left:10px;
+  background:rgba(0,0,0,0.45);color:#fff;
+  font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;
+  padding:3px 9px;border-radius:var(--r-pill);backdrop-filter:blur(4px);
+}
+.v-card-status {
+  position:absolute;top:10px;right:10px;
+  font-size:0.68rem;font-weight:700;padding:3px 10px;border-radius:var(--r-pill);
+}
+.s-avail{background:var(--green-bg);color:var(--green);}
+.s-unavail{background:var(--red-bg);color:var(--red);}
+.v-card-body{padding:1.1rem;}
+.v-card-name{font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:3px;}
+.v-card-meta{font-size:0.78rem;color:var(--ink3);margin-bottom:12px;}
+.v-card-footer{display:flex;align-items:center;justify-content:space-between;}
+.v-price{font-family:var(--font-display);font-size:1.1rem;font-weight:800;color:var(--sky);}
+.v-price small{font-size:0.72rem;font-weight:400;color:var(--ink3);font-family:var(--font-body);}
+.v-btn-quick {
+  padding:6px 14px;border-radius:var(--radius-sm);border:none;
+  background:var(--sky-light);color:var(--sky);font-size:0.78rem;font-weight:600;
+  cursor:pointer;transition:all var(--transition);
+}
+.v-btn-quick:hover{background:var(--sky);color:#fff;}
+
+/* ════════════════════════════════════
+   VEHICLE DETAIL
+════════════════════════════════════ */
+.back-link {
+  display:inline-flex;align-items:center;gap:6px;
+  color:var(--sky);font-size:0.85rem;font-weight:600;cursor:pointer;
+  margin-bottom:1.5rem;padding:8px 0;
+}
+.back-link:hover{opacity:0.75;}
+.detail-wrap {
+  display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;
+  align-items:start;padding:2rem 0 4rem;
+}
+@media(max-width:700px){.detail-wrap{grid-template-columns:1fr;}}
+.detail-visual {
+  background:linear-gradient(135deg,var(--bg3),var(--bg4));
+  border-radius:var(--radius);height:300px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);position:relative;overflow:hidden;
+}
+.detail-visual > div { width:100%;height:100%; }
+.detail-visual svg { width:100%;height:100%;display:block; }
+.detail-visual-badge {
+  position:absolute;bottom:12px;left:12px;
+  background:rgba(0,0,0,0.5);color:#fff;backdrop-filter:blur(6px);
+  font-size:0.75rem;font-weight:700;padding:5px 12px;border-radius:var(--r-pill);
+}
+.detail-heading{font-family:var(--font-display);font-size:2rem;font-weight:800;letter-spacing:-0.5px;margin-bottom:4px;}
+.detail-sub2{color:var(--ink3);font-size:0.9rem;margin-bottom:16px;}
+.status-pill {
+  display:inline-flex;align-items:center;gap:5px;
+  border-radius:var(--r-pill);padding:5px 14px;
+  font-size:0.8rem;font-weight:700;margin-bottom:18px;
+}
+.sp-ok{background:var(--green-bg);color:var(--green);}
+.sp-no{background:var(--red-bg);color:var(--red);}
+.sp-warn{background:var(--amber-bg);color:var(--amber);}
+.detail-specs {
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px;
+}
+.dspec {
+  background:var(--bg3);border-radius:var(--radius-sm);
+  padding:10px 13px;border:1px solid var(--border);
+}
+.dspec-lbl{font-size:0.7rem;color:var(--ink4);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px;}
+.dspec-val{font-size:0.9rem;font-weight:700;}
+.detail-price {
+  font-family:var(--font-display);font-size:1.6rem;font-weight:800;
+  color:var(--sky);margin-bottom:6px;
+}
+.detail-price small{font-size:0.8rem;font-weight:400;color:var(--ink3);font-family:var(--font-body);}
+.detail-desc{font-size:0.88rem;color:var(--ink2);line-height:1.7;margin-bottom:20px;}
+
+/* ════════════════════════════════════
+   BOOKING FORM (in detail)
+════════════════════════════════════ */
+.bk-form {
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.4rem;
+}
+.bk-form-title {
+  font-family:var(--font-display);font-size:1rem;font-weight:700;
+  margin-bottom:1rem;display:flex;align-items:center;gap:7px;
+}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;}
+.fg label{font-size:0.75rem;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:0.3px;}
+.fg input,.fg select {
+  padding:9px 13px;border-radius:var(--radius-sm);
+  border:1.5px solid var(--border2);background:var(--bg);
+  color:var(--ink);font-size:0.875rem;outline:none;
+  transition:border var(--transition);
+}
+.fg input:focus,.fg select:focus{border-color:var(--sky);}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.avail-msg {
+  border-radius:var(--radius-sm);padding:9px 13px;
+  font-size:0.82rem;font-weight:600;margin:6px 0 10px;
+  display:none;line-height:1.4;
+}
+.avail-msg.ok{background:var(--green-bg);color:var(--green);display:block;}
+.avail-msg.err{background:var(--red-bg);color:var(--red);display:block;}
+.avail-msg.warn{background:var(--amber-bg);color:var(--amber);display:block;}
+.bk-section-divider {
+  font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;
+  color:var(--ink4);border-top:1px solid var(--border);padding-top:10px;margin:10px 0 8px;
+}
+.btn-submit {
+  width:100%;padding:12px;border-radius:var(--radius-sm);border:none;
+  background:var(--sky);color:#fff;font-size:0.9rem;font-weight:700;
+  cursor:pointer;transition:all var(--transition);margin-top:4px;
+  font-family:var(--font-body);
+}
+.btn-submit:hover{background:#1d4ed8;}
+.btn-submit:disabled{opacity:0.5;cursor:not-allowed;}
+
+/* ════════════════════════════════════
+   ABOUT / CONTACT SECTION
+════════════════════════════════════ */
+.about-section {
+  background:var(--bg2);border-top:1px solid var(--border);
+  padding:4rem 2rem;
+}
+.about-grid {
+  max-width:1120px;margin:0 auto;
+  display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:3rem;
+}
+@media(max-width:800px){.about-grid{grid-template-columns:1fr;}}
+.about-logo {
+  font-family:var(--font-display);font-size:1.4rem;font-weight:800;
+  color:var(--steel);margin-bottom:0.7rem;
+}
+[data-theme="dark"] .about-logo{color:var(--sky);}
+.about-desc{font-size:0.85rem;color:var(--ink3);line-height:1.7;margin-bottom:1.2rem;}
+.contact-row {
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:0.83rem;color:var(--ink2);margin-bottom:10px;
+}
+.contact-icon{font-size:1rem;margin-top:1px;flex-shrink:0;}
+.col-title {
+  font-family:var(--font-display);font-size:0.85rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:0.5px;color:var(--ink4);
+  margin-bottom:1rem;
+}
+.footer-link {
+  display:block;font-size:0.83rem;color:var(--ink3);margin-bottom:8px;
+  cursor:pointer;transition:color var(--transition);
+}
+.footer-link:hover{color:var(--sky);}
+.hours-row{display:flex;justify-content:space-between;font-size:0.82rem;color:var(--ink3);margin-bottom:6px;}
+.hours-row strong{color:var(--ink2);font-weight:600;}
+.legal-bar {
+  background:var(--bg);border-top:1px solid var(--border);
+  padding:1rem 2rem;text-align:center;font-size:0.75rem;color:var(--ink4);
+}
+
+
+/* ════════════════════════════════════
+   ADMIN LOGIN
+════════════════════════════════════ */
+.login-page {
+  min-height:calc(100vh - 64px);display:flex;
+  align-items:center;justify-content:center;padding:2rem;
+}
+.login-card {
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:2.2rem;max-width:360px;width:100%;
+  box-shadow:var(--shadow);
+}
+.login-logo {
+  font-family:var(--font-display);font-size:1.3rem;font-weight:800;
+  color:var(--steel);margin-bottom:0.3rem;
+  display:flex;align-items:center;gap:8px;
+}
+[data-theme="dark"] .login-logo{color:var(--sky);}
+.login-sub{font-size:0.83rem;color:var(--ink3);margin-bottom:1.5rem;}
+.login-hint-box {
+  background:var(--sky-light);border:1px solid var(--sky-mid);
+  border-radius:var(--radius-sm);padding:9px 12px;
+  font-size:0.75rem;color:var(--sky);margin-top:1rem;text-align:center;
+}
+.btn-login {
+  width:100%;padding:11px;border-radius:var(--radius-sm);border:none;
+  background:var(--sky);color:#fff;font-size:0.9rem;font-weight:700;
+  cursor:pointer;margin-top:12px;font-family:var(--font-body);
+  transition:all var(--transition);
+}
+.btn-login:hover{background:#1d4ed8;}
+.err-msg{font-size:0.8rem;color:var(--red);margin-top:6px;display:none;}
+
+/* ════════════════════════════════════
+   ADMIN SHELL
+════════════════════════════════════ */
+.admin-shell{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 64px);}
+@media(max-width:768px){
+  .admin-shell{grid-template-columns:1fr;}
+  .admin-sidebar{border-right:none;border-bottom:1px solid var(--border);overflow-x:auto;white-space:nowrap;}
+  .sidebar-section-label{display:none;}
+  .s-link{display:inline-flex;margin-right:4px;}
+}
+.admin-sidebar {
+  background:var(--bg2);border-right:1px solid var(--border);
+  padding:1.5rem 0.8rem;
+}
+.sidebar-brand {
+  font-family:var(--font-display);font-size:0.85rem;font-weight:800;
+  color:var(--ink4);text-transform:uppercase;letter-spacing:1px;
+  padding:0 8px;margin-bottom:10px;
+}
+.s-link {
+  display:flex;align-items:center;gap:9px;padding:9px 12px;
+  border-radius:var(--radius-sm);font-size:0.875rem;font-weight:500;
+  color:var(--ink3);cursor:pointer;transition:all var(--transition);
+  margin-bottom:2px;position:relative;border:none;background:transparent;
+  text-align:left;width:100%;
+}
+.s-link:hover{background:var(--bg3);color:var(--ink);}
+.s-link.on{background:var(--sky-light);color:var(--sky);font-weight:700;}
+[data-theme="dark"] .s-link.on{background:var(--sky-mid);color:#fff;}
+.s-dot {
+  position:absolute;right:10px;background:var(--red);color:#fff;
+  border-radius:var(--r-pill);min-width:18px;height:18px;
+  font-size:10px;display:none;align-items:center;justify-content:center;font-weight:700;padding:0 4px;
+}
+.s-dot.on{display:flex;}
+.s-sep{border:none;border-top:1px solid var(--border);margin:10px 8px;}
+.admin-main{padding:2rem;overflow-y:auto;}
+.panel{display:none;}
+.panel.on{display:block;}
+.p-title {
+  font-family:var(--font-display);font-size:1.3rem;font-weight:800;
+  margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;
+}
+
+/* ════════════════════════════════════
+   STATS
+════════════════════════════════════ */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:2rem;}
+.stat-box {
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.2rem 1.1rem;
+}
+.stat-box-lbl{font-size:0.72rem;color:var(--ink4);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px;}
+.stat-box-val{font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--sky);}
+.stat-box-sub{font-size:0.75rem;color:var(--ink3);margin-top:2px;}
+
+/* ════════════════════════════════════
+   TABLES
+════════════════════════════════════ */
+.tbl-wrap{overflow-x:auto;}
+table {
+  width:100%;border-collapse:collapse;
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;font-size:0.85rem;
+}
+thead th {
+  background:var(--bg3);padding:10px 14px;text-align:left;
+  font-size:0.72rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:0.5px;color:var(--ink3);border-bottom:1px solid var(--border);
+  white-space:nowrap;
+}
+tbody td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:middle;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:var(--bg3);}
+.tag {
+  display:inline-flex;align-items:center;gap:3px;
+  font-size:0.72rem;font-weight:700;padding:3px 9px;border-radius:var(--r-pill);
+}
+.tag-blue{background:var(--sky-light);color:var(--sky);}
+.tag-green{background:var(--green-bg);color:var(--green);}
+.tag-red{background:var(--red-bg);color:var(--red);}
+.tag-yellow{background:var(--amber-bg);color:var(--amber);}
+.act-row{display:flex;gap:5px;flex-wrap:wrap;}
+
+/* ════════════════════════════════════
+   BUTTONS (admin)
+════════════════════════════════════ */
+.btn {
+  padding:6px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--border2);
+  background:transparent;color:var(--ink);font-size:0.8rem;font-weight:600;
+  cursor:pointer;transition:all var(--transition);font-family:var(--font-body);
+}
+.btn:hover{background:var(--bg3);}
+.btn-p{background:var(--sky);color:#fff;border-color:var(--sky);}
+.btn-p:hover{background:#1d4ed8;}
+.btn-d{background:var(--red-bg);color:var(--red);border-color:var(--red);}
+.btn-d:hover{background:var(--red);color:#fff;}
+.btn-s{background:var(--green-bg);color:var(--green);border-color:var(--green);}
+.btn-s:hover{background:var(--green);color:#fff;}
+.btn-w{background:var(--amber-bg);color:var(--amber);border-color:var(--amber);}
+
+/* ════════════════════════════════════
+   MODAL
+════════════════════════════════════ */
+.overlay {
+  position:fixed;inset:0;background:rgba(0,0,0,0.55);
+  z-index:400;display:none;align-items:center;
+  justify-content:center;padding:1rem;
+  backdrop-filter:blur(2px);
+}
+.overlay.open{display:flex;}
+.modal {
+  background:var(--bg2);border-radius:var(--radius);
+  padding:1.8rem;max-width:540px;width:100%;
+  max-height:90vh;overflow-y:auto;position:relative;
+  box-shadow:var(--shadow-lg);animation:modal-in 0.2s ease;
+}
+@keyframes modal-in {
+  from{transform:scale(0.95) translateY(8px);opacity:0;}
+  to{transform:scale(1) translateY(0);opacity:1;}
+}
+.modal-x {
+  position:absolute;top:14px;right:14px;
+  width:28px;height:28px;border-radius:50%;
+  border:1px solid var(--border2);background:transparent;
+  cursor:pointer;font-size:1rem;color:var(--ink3);
+  display:flex;align-items:center;justify-content:center;
+}
+.modal-x:hover{background:var(--bg3);color:var(--ink);}
+.modal h2{font-family:var(--font-display);font-size:1.1rem;font-weight:800;margin-bottom:1rem;}
+
+/* maintenance motifs */
+.motifs{display:flex;flex-direction:column;gap:7px;margin:0.8rem 0;}
+.motif-opt {
+  display:flex;align-items:center;gap:10px;padding:10px 14px;
+  border:1.5px solid var(--border2);border-radius:var(--radius-sm);
+  cursor:pointer;transition:all var(--transition);font-size:0.85rem;
+}
+.motif-opt:hover,.motif-opt.on{border-color:var(--sky);background:var(--sky-light);color:var(--sky);}
+.motif-opt input[type=radio]{display:none;}
+
+/* notification items */
+.notif-card {
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.1rem;margin-bottom:12px;
+  cursor:pointer;transition:all var(--transition);
+}
+.notif-card:hover{box-shadow:var(--shadow);}
+.notif-card.unread{border-left:3px solid var(--sky);}
+.notif-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px;}
+.notif-card-title{font-weight:700;font-size:0.9rem;}
+.notif-card-time{font-size:0.72rem;color:var(--ink4);white-space:nowrap;}
+.notif-card-body{font-size:0.82rem;color:var(--ink3);line-height:1.5;}
+.info-grid {
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;
+}
+.info-cell{background:var(--bg3);border-radius:var(--radius-sm);padding:7px 11px;}
+.info-cell-lbl{font-size:0.68rem;color:var(--ink4);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:2px;}
+.info-cell-val{font-size:0.82rem;font-weight:700;}
+.empty-state{text-align:center;padding:3rem 1rem;color:var(--ink4);}
+.empty-state .ei{font-size:3rem;margin-bottom:1rem;}
+.empty-state p{font-size:0.9rem;}
+
+/* booking success */
+.bk-success {
+  text-align:center;padding:1.5rem;
+  background:var(--green-bg);border-radius:var(--radius-sm);
+  border:1px solid var(--green);
+}
+.bk-success .icon{font-size:2.5rem;margin-bottom:8px;}
+.bk-success .title{font-family:var(--font-display);font-weight:800;font-size:1.05rem;color:var(--green);margin-bottom:5px;}
+.bk-success .sub{font-size:0.82rem;color:var(--ink3);}
+
+/* ════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════ */
+@media(max-width:600px){
+  .hero{padding:3rem 1rem 3rem;}
+  .hero-car{display:none;}
+  .about-grid{grid-template-columns:1fr;}
+  #topnav{padding:0 1rem;gap:8px;}
+  .nav-links .nav-link:not(.cta){display:none;}
+  .wrap{padding:0 1rem;}
+  .row2{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body data-theme="light">
+
+
+
+<!-- NAV -->
+<nav id="topnav">
+  <div class="nav-logo" onclick="goView('home')">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="1" y="13" width="22" height="7" rx="2"/>
+      <path d="M5 13V8a2 2 0 012-2h10a2 2 0 012 2v5"/>
+      <circle cx="7" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/>
+    </svg>
+    DriveEase Morocco
+  </div>
+  <div class="nav-spacer"></div>
+  <div class="nav-links">
+    <button class="nav-link" onclick="goView('home')">Fleet</button>
+    <button class="nav-link" onclick="scrollToContact()">Contact</button>
+    <button class="nav-link" id="adminNavBtn" onclick="goView('admin')">Admin</button>
+    <button class="nav-notif-btn" id="navNotifBtn" onclick="adminOpenPanel('notifications')" style="display:none" title="Notifications">
+      🔔<span class="notif-dot" id="navDot"></span>
+    </button>
+    <button class="theme-btn" onclick="toggleTheme()" id="themBtn">🌙</button>
+  </div>
+</nav>
+
+<!-- ══════════ VIEW: HOME ══════════ -->
+<div class="view active" id="view-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <!-- animated car SVG -->
+    <svg class="hero-car" width="520" height="220" viewBox="0 0 520 220" fill="none">
+      <rect x="60" y="110" width="400" height="60" rx="12" fill="white"/>
+      <rect x="100" y="70" width="280" height="70" rx="20" fill="white"/>
+      <circle cx="130" cy="175" r="28" fill="#CBD5E1"/><circle cx="130" cy="175" r="16" fill="#475569"/>
+      <circle cx="370" cy="175" r="28" fill="#CBD5E1"/><circle cx="370" cy="175" r="16" fill="#475569"/>
+      <rect x="115" y="78" width="120" height="52" rx="8" fill="#93C5FD" opacity="0.6"/>
+      <rect x="250" y="78" width="120" height="52" rx="8" fill="#93C5FD" opacity="0.6"/>
+      <rect x="60" y="140" width="30" height="18" rx="4" fill="#FCD34D"/>
+      <rect x="430" y="140" width="30" height="18" rx="4" fill="#F87171"/>
+    </svg>
+    <!-- Tangier skyline SVG -->
+    <svg class="hero-cityscape" viewBox="0 0 1440 130" preserveAspectRatio="none">
+      <path d="M0,130 L0,80 L60,80 L60,50 L80,50 L80,30 L100,30 L100,50 L120,50 L120,80 L160,80 L160,60 L175,60 L175,40 L190,40 L190,60 L205,60 L205,80 L240,80 L240,90 L280,90 L280,55 L295,55 L295,35 L300,20 L305,35 L320,35 L320,55 L335,55 L335,90 L380,90 L380,70 L400,70 L400,45 L415,45 L415,25 L425,10 L435,25 L445,45 L460,45 L460,70 L480,70 L480,90 L520,90 L520,65 L535,65 L535,45 L550,45 L550,65 L565,65 L565,90 L600,90 L600,75 L630,75 L630,50 L645,50 L645,30 L660,30 L660,50 L675,50 L675,75 L720,75 L720,85 L760,85 L760,60 L775,60 L775,40 L790,40 L790,60 L805,60 L805,85 L840,85 L840,70 L870,70 L870,50 L885,50 L885,30 L895,15 L905,30 L920,30 L920,50 L935,50 L935,70 L960,70 L960,85 L1000,85 L1000,65 L1015,65 L1015,45 L1030,45 L1030,65 L1050,65 L1050,85 L1100,85 L1100,70 L1130,70 L1130,50 L1145,50 L1145,35 L1160,35 L1160,50 L1180,50 L1180,70 L1220,70 L1220,80 L1260,80 L1260,55 L1275,55 L1275,35 L1285,20 L1295,35 L1310,35 L1310,55 L1325,55 L1325,80 L1380,80 L1380,90 L1440,90 L1440,130 Z" fill="white"/>
+    </svg>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="5"/></svg>
+        Tangier, Morocco · Est. 2018
+      </div>
+      <h1 class="hero-title">Drive Morocco.<br><span class="accent">Your way.</span></h1>
+      <p class="hero-sub">Premium vehicle rentals in Tangier. From city sedans to luxury SUVs — transparent pricing, instant booking, no hidden fees.</p>
+      <div class="hero-cta-row">
+        <button class="hero-btn hero-btn-primary" onclick="document.getElementById('fleetSection').scrollIntoView({behavior:'smooth'})">Browse Fleet</button>
+        <button class="hero-btn hero-btn-outline" onclick="scrollToContact()">Contact Us</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hero-stat-val">120+</div><div class="hero-stat-lbl">Vehicles Available</div></div>
+        <div><div class="hero-stat-val">4.9★</div><div class="hero-stat-lbl">Customer Rating</div></div>
+        <div><div class="hero-stat-val">6 yrs</div><div class="hero-stat-lbl">In Business</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      Free cancellation 24h
+    </div>
+    <div class="trust-item">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      Full insurance included
+    </div>
+    <div class="trust-item">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      Airport delivery available
+    </div>
+    <div class="trust-item">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      24/7 roadside assistance
+    </div>
+    <div class="trust-item">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      No hidden fees
+    </div>
+  </div>
+
+  <!-- FLEET -->
+  <div class="wrap" id="fleetSection">
+    <div class="filter-bar" id="filterBar">
+      <button class="f-chip on" data-cat="all" onclick="filterCat(this)">All Vehicles</button>
+      <button class="f-chip" data-cat="Sedan" onclick="filterCat(this)">Sedan</button>
+      <button class="f-chip" data-cat="SUV" onclick="filterCat(this)">SUV</button>
+      <button class="f-chip" data-cat="Electric" onclick="filterCat(this)">Electric</button>
+      <button class="f-chip" data-cat="Luxury" onclick="filterCat(this)">Luxury</button>
+      <button class="f-chip" data-cat="Van" onclick="filterCat(this)">Van</button>
+      <div class="search-wrap">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search..." id="searchInp" oninput="renderFleet()"/>
+      </div>
+    </div>
+    <div class="fleet-grid" id="fleetGrid"></div>
+  </div>
+
+  <!-- ABOUT / CONTACT / FOOTER -->
+  <section class="about-section" id="contactSection">
+    <div class="about-grid">
+      <div>
+        <div class="about-logo">🚗 DriveEase Morocco</div>
+        <p class="about-desc">We are a premium vehicle rental agency based in Tangier, offering a curated fleet of sedans, SUVs, electric vehicles and luxury cars. Since 2018, we have served thousands of satisfied customers across Morocco.</p>
+
+        <div class="contact-row"><span class="contact-icon">📍</span><span>47 Avenue Pasteur, Tangier 90000, Morocco</span></div>
+        <div class="contact-row"><span class="contact-icon">📞</span><span>+212 539 123 456</span></div>
+        <div class="contact-row"><span class="contact-icon">📱</span><span>+212 661 987 654 — WhatsApp available</span></div>
+        <div class="contact-row"><span class="contact-icon">✉️</span><span>contact@driveease-morocco.com</span></div>
+      </div>
+      <div>
+        <div class="col-title">Quick Links</div>
+        <a class="footer-link" onclick="document.getElementById('fleetSection').scrollIntoView({behavior:'smooth'})">Browse Fleet</a>
+        <a class="footer-link" onclick="goView('admin')">Admin Panel</a>
+        <a class="footer-link">Terms & Conditions</a>
+        <a class="footer-link">Privacy Policy</a>
+        <a class="footer-link">FAQ</a>
+        <a class="footer-link">Insurance Info</a>
+      </div>
+      <div>
+        <div class="col-title">Opening Hours</div>
+        <div class="hours-row"><strong>Mon – Fri</strong><span>08:00 – 20:00</span></div>
+        <div class="hours-row"><strong>Saturday</strong><span>08:00 – 18:00</span></div>
+        <div class="hours-row"><strong>Sunday</strong><span>09:00 – 16:00</span></div>
+        <div class="hours-row"><strong>Public Holidays</strong><span>10:00 – 15:00</span></div>
+        <div style="margin-top:1.2rem">
+          <div class="col-title">Legal</div>
+          <div style="font-size:0.78rem;color:var(--ink4);line-height:1.8">
+            RC: 123456<br>
+            IF: 78901234<br>
+            ICE: 000123456789012<br>
+            Patente: 34567890
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="legal-bar">
+    © 2025 DriveEase Morocco · All rights reserved
+  </div>
+
+</div><!-- /view-home -->
+
+<!-- ══════════ VIEW: DETAIL ══════════ -->
+<div class="view" id="view-detail">
+  <div class="wrap">
+    <div class="back-link" onclick="goView('home')">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to fleet
+    </div>
+    <div class="detail-wrap" id="detailContent"></div>
+  </div>
+</div>
+
+<!-- ══════════ VIEW: LOGIN ══════════ -->
+<div class="view" id="view-login">
+  <div class="login-page">
+    <div class="login-card">
+      <div class="login-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="1" y="13" width="22" height="7" rx="2"/><path d="M5 13V8a2 2 0 012-2h10a2 2 0 012 2v5"/><circle cx="7" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
+        Admin Panel
+      </div>
+      <div class="login-sub">Sign in to manage your fleet and bookings.</div>
+      <div class="fg"><label>Username</label><input id="lu" placeholder="admin" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+      <div class="fg"><label>Password</label><input id="lp" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+      <div class="err-msg" id="lerr">❌ Invalid credentials. Try again.</div>
+      <button class="btn-login" onclick="doLogin()">Sign in →</button>
+      <div class="login-hint-box">Default credentials: <strong>admin</strong> / <strong>admin123</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ VIEW: ADMIN ══════════ -->
+<div class="view" id="view-admin">
+  <div class="admin-shell">
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">DriveEase Admin</div>
+      <button class="s-link on" id="sl-dashboard" onclick="adminOpenPanel('dashboard')">📊 Dashboard</button>
+      <button class="s-link" id="sl-fleet" onclick="adminOpenPanel('fleet')">🚗 Fleet</button>
+      <button class="s-link" id="sl-bookings" onclick="adminOpenPanel('bookings')">
+        📋 Requests
+        <span class="s-dot" id="sd-bookings">0</span>
+      </button>
+      <button class="s-link" id="sl-notifications" onclick="adminOpenPanel('notifications')">
+        🔔 Notifications
+        <span class="s-dot" id="sd-notifs">0</span>
+      </button>
+      <hr class="s-sep"/>
+      <button class="s-link" onclick="logout()">🚪 Log out</button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+
+      <!-- DASHBOARD -->
+      <div class="panel on" id="panel-dashboard">
+        <div class="p-title">Dashboard</div>
+        <div class="stats-row" id="statsRow"></div>
+        <div style="font-family:var(--font-display);font-weight:800;font-size:1rem;margin-bottom:1rem">Recent Requests</div>
+        <div id="dashRecent"></div>
+      </div>
+
+      <!-- FLEET -->
+      <div class="panel" id="panel-fleet">
+        <div class="p-title">
+          Fleet Management
+          <button class="btn btn-p" onclick="openAddVehicle()">+ Add Vehicle</button>
+        </div>
+        <div class="tbl-wrap" id="adminFleetWrap"></div>
+      </div>
+
+      <!-- BOOKINGS -->
+      <div class="panel" id="panel-bookings">
+        <div class="p-title">Booking Requests</div>
+        <div class="tbl-wrap" id="adminBookingsWrap"></div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div class="panel" id="panel-notifications">
+        <div class="p-title">
+          Notifications
+          <button class="btn" onclick="markAllRead()">Mark all read</button>
+        </div>
+        <div id="notifWrap"></div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ════════════════════════
+     MODALS
+════════════════════════ -->
+
+<!-- Add/Edit Vehicle -->
+<div class="overlay" id="m-vehicle">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal('m-vehicle')">✕</button>
+    <h2 id="vm-title">Add Vehicle</h2>
+    <div class="row2">
+      <div class="fg"><label>Make & Model</label><input id="vm-name" placeholder="e.g. Toyota Camry"/></div>
+      <div class="fg"><label>Category</label>
+        <select id="vm-cat"><option>Sedan</option><option>SUV</option><option>Electric</option><option>Luxury</option><option>Van</option></select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="fg"><label>Year</label><input id="vm-year" type="number" placeholder="2024"/></div>
+      <div class="fg"><label>Price / day (MAD)</label><input id="vm-price" type="number" placeholder="350"/></div>
+    </div>
+    <div class="row2">
+      <div class="fg"><label>Fuel</label><select id="vm-fuel"><option>Petrol</option><option>Diesel</option><option>Electric</option><option>Hybrid</option></select></div>
+      <div class="fg"><label>Transmission</label><select id="vm-trans"><option>Automatic</option><option>Manual</option></select></div>
+    </div>
+    <div class="row2">
+      <div class="fg"><label>Seats</label><input id="vm-seats" type="number" placeholder="5"/></div>
+      <div class="fg"><label>Mileage</label><input id="vm-mileage" placeholder="12,500 km"/></div>
+    </div>
+    <div class="fg"><label>Description</label><input id="vm-desc" placeholder="Brief description..."/></div>
+    <div class="fg">
+      <label>Icon / Emoji</label>
+      <select id="vm-emoji">
+        <option value="🚗">🚗 Car (Sedan)</option>
+        <option value="🚙">🚙 SUV</option>
+        <option value="⚡">⚡ Electric</option>
+        <option value="🏎️">🏎️ Sports / Luxury</option>
+        <option value="🚐">🚐 Van / Minibus</option>
+        <option value="🛻">🛻 Pickup</option>
+      </select>
+    </div>
+    <input type="hidden" id="vm-id"/>
+    <button class="btn btn-p" style="width:100%;padding:11px;margin-top:10px" onclick="saveVehicle()">Save Vehicle</button>
+  </div>
+</div>
+
+<!-- Maintenance/Status Modal -->
+<div class="overlay" id="m-maint">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal('m-maint')">✕</button>
+    <h2>Set Vehicle Status</h2>
+    <p style="font-size:0.83rem;color:var(--ink3)">Choose a reason to mark this vehicle as unavailable. This message will be shown to customers.</p>
+    <div class="motifs" id="motifList">
+      <label class="motif-opt"><input type="radio" name="motif" value="Breakdown — vehicle under repair"/> 🔧 Breakdown — vehicle under repair</label>
+      <label class="motif-opt"><input type="radio" name="motif" value="Paperwork issue — registration or insurance pending"/> 📄 Paperwork issue — registration or insurance pending</label>
+      <label class="motif-opt"><input type="radio" name="motif" value="Scheduled maintenance service"/> 🛠️ Scheduled maintenance service</label>
+      <label class="motif-opt"><input type="radio" name="motif" value="Accident — vehicle awaiting assessment"/> 🚨 Accident — vehicle awaiting assessment</label>
+      <label class="motif-opt on"><input type="radio" name="motif" value="custom" checked/> ✏️ Other — specify below</label>
+    </div>
+    <div class="fg" id="customMotifGroup"><label>Custom reason</label><input id="customMotifInp" placeholder="Describe the issue..."/></div>
+    <div class="row2" style="margin-top:12px">
+      <div class="fg"><label>Unavailable from</label><input type="date" id="maintFrom"/></div>
+      <div class="fg"><label>Until (leave blank = indefinite)</label><input type="date" id="maintTo"/></div>
+    </div>
+    <input type="hidden" id="maintVid"/>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn btn-d" style="flex:1" onclick="saveMaint()">🔒 Mark Unavailable</button>
+      <button class="btn btn-s" style="flex:1" onclick="clearMaint()">✅ Set Available</button>
+    </div>
+  </div>
+</div>
+
+<!-- Booking Detail Modal -->
+<div class="overlay" id="m-booking">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal('m-booking')">✕</button>
+    <h2>Booking Details</h2>
+    <div id="bookingDetailWrap"></div>
+    <div id="bookingActionWrap" style="display:flex;gap:8px;margin-top:1.2rem"></div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════
+//  DATABASE — localStorage, clé unique par site
+//  Synchronisation cross-onglets via window "storage" event
+// ════════════════════════════════════════════════════════
+
+const DB_KEY = 'driveease_db_v2';
+
+const VEHICLE_IMGS = {
+  v1: `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#dbeafe"/><stop offset="100%" stop-color="#f0f9ff"/></linearGradient>
+    <linearGradient id="road1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#374151"/><stop offset="100%" stop-color="#1f2937"/></linearGradient></defs>
+    <rect width="400" height="220" fill="url(#sky1)"/>
+    <rect y="170" width="400" height="50" fill="url(#road1)"/>
+    <ellipse cx="200" cy="172" rx="190" ry="6" fill="rgba(0,0,0,0.15)"/>
+    <!-- Toyota Camry - silver/white body -->
+    <ellipse cx="200" cy="168" rx="145" ry="8" fill="rgba(0,0,0,0.2)"/>
+    <rect x="55" y="120" width="290" height="50" rx="8" fill="#e5e7eb"/>
+    <path d="M90 120 Q100 85 130 78 L270 78 Q300 85 310 120 Z" fill="#f3f4f6"/>
+    <rect x="55" y="125" width="290" height="8" fill="#d1d5db"/>
+    <!-- windows -->
+    <path d="M105 118 Q112 88 130 82 L185 82 L185 118 Z" fill="#7dd3fc" opacity="0.8"/>
+    <path d="M195 82 L270 82 Q288 88 295 118 L195 118 Z" fill="#7dd3fc" opacity="0.8"/>
+    <line x1="190" y1="82" x2="190" y2="118" stroke="#94a3b8" stroke-width="3"/>
+    <!-- wheels -->
+    <circle cx="120" cy="170" r="28" fill="#1f2937"/><circle cx="120" cy="170" r="20" fill="#374151"/><circle cx="120" cy="170" r="10" fill="#6b7280"/><circle cx="120" cy="170" r="4" fill="#9ca3af"/>
+    <circle cx="280" cy="170" r="28" fill="#1f2937"/><circle cx="280" cy="170" r="20" fill="#374151"/><circle cx="280" cy="170" r="10" fill="#6b7280"/><circle cx="280" cy="170" r="4" fill="#9ca3af"/>
+    <!-- lights -->
+    <ellipse cx="68" cy="138" rx="12" ry="7" fill="#fef9c3" stroke="#fbbf24" stroke-width="1"/>
+    <ellipse cx="332" cy="138" rx="12" ry="7" fill="#fca5a5" stroke="#ef4444" stroke-width="1"/>
+    <!-- Toyota badge -->
+    <circle cx="200" cy="130" r="8" fill="#dc2626"/><text x="200" y="134" text-anchor="middle" fill="white" font-size="8" font-weight="bold">T</text>
+    <!-- label -->
+    <text x="200" y="205" text-anchor="middle" fill="#9ca3af" font-size="11" font-family="sans-serif">Toyota Camry 2023</text>
+  </svg>`,
+
+  v2: `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#334155"/></linearGradient></defs>
+    <rect width="400" height="220" fill="url(#sky2)"/>
+    <rect y="170" width="400" height="50" fill="#0f172a"/>
+    <ellipse cx="200" cy="172" rx="190" ry="6" fill="rgba(0,0,0,0.3)"/>
+    <!-- BMW X5 - black/dark body, tall SUV -->
+    <ellipse cx="200" cy="168" rx="150" ry="9" fill="rgba(0,0,0,0.35)"/>
+    <rect x="48" y="105" width="304" height="65" rx="6" fill="#111827"/>
+    <path d="M80 105 Q90 70 120 62 L280 62 Q310 70 320 105 Z" fill="#1f2937"/>
+    <rect x="48" y="110" width="304" height="8" fill="#0f172a"/>
+    <!-- windows -->
+    <path d="M98 103 Q105 72 122 66 L185 66 L185 103 Z" fill="#0ea5e9" opacity="0.5"/>
+    <path d="M195 66 L278 66 Q295 72 302 103 L195 103 Z" fill="#0ea5e9" opacity="0.5"/>
+    <line x1="190" y1="66" x2="190" y2="103" stroke="#334155" stroke-width="3"/>
+    <!-- BMW kidney grille -->
+    <rect x="168" y="145" width="20" height="18" rx="3" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="192" y="145" width="20" height="18" rx="3" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1.5"/>
+    <!-- wheels -->
+    <circle cx="115" cy="170" r="30" fill="#0f172a"/><circle cx="115" cy="170" r="22" fill="#1e293b"/><circle cx="115" cy="170" r="11" fill="#374151"/><circle cx="115" cy="170" r="4" fill="#94a3b8"/>
+    <line x1="104" y1="170" x2="126" y2="170" stroke="#4b5563" stroke-width="2"/>
+    <line x1="115" y1="159" x2="115" y2="181" stroke="#4b5563" stroke-width="2"/>
+    <circle cx="285" cy="170" r="30" fill="#0f172a"/><circle cx="285" cy="170" r="22" fill="#1e293b"/><circle cx="285" cy="170" r="11" fill="#374151"/><circle cx="285" cy="170" r="4" fill="#94a3b8"/>
+    <!-- DRL lights -->
+    <path d="M55 120 Q65 115 80 118" stroke="#bfdbfe" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M320 120 Q335 115 345 118" stroke="#fca5a5" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- BMW roundel -->
+    <circle cx="200" cy="125" r="9" fill="white" stroke="#1e3a5f" stroke-width="1"/>
+    <path d="M200 116 Q200 125 191 125 Q200 125 200 134 Q200 125 209 125 Q200 125 200 116 Z" fill="#1e3a5f"/>
+    <text x="200" y="210" text-anchor="middle" fill="#64748b" font-size="11" font-family="sans-serif">BMW X5 2024</text>
+  </svg>`,
+
+  v3: `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef2f2"/><stop offset="100%" stop-color="#fff7ed"/></linearGradient></defs>
+    <rect width="400" height="220" fill="url(#sky3)"/>
+    <rect y="170" width="400" height="50" fill="#374151"/>
+    <ellipse cx="200" cy="172" rx="190" ry="6" fill="rgba(0,0,0,0.15)"/>
+    <!-- Tesla Model 3 - red, very sleek low profile -->
+    <ellipse cx="200" cy="168" rx="145" ry="7" fill="rgba(0,0,0,0.2)"/>
+    <rect x="55" y="125" width="290" height="45" rx="5" fill="#dc2626"/>
+    <path d="M95 125 Q105 88 135 80 L265 80 Q295 88 305 125 Z" fill="#ef4444"/>
+    <rect x="55" y="128" width="290" height="6" fill="#b91c1c"/>
+    <!-- panoramic glass roof -->
+    <path d="M98 123 Q108 88 135 82 L265 82 Q292 88 302 123 Z" fill="#0c4a6e" opacity="0.6"/>
+    <!-- no grille (electric) - just smooth front -->
+    <path d="M55 148 Q58 143 75 140 L325 140 Q342 143 345 148" stroke="#fca5a5" stroke-width="2" fill="none"/>
+    <!-- wheels -->
+    <circle cx="118" cy="170" r="27" fill="#1f2937"/><circle cx="118" cy="170" r="20" fill="#374151"/><circle cx="118" cy="170" r="9" fill="#4b5563"/><circle cx="118" cy="170" r="3" fill="#9ca3af"/>
+    <circle cx="282" cy="170" r="27" fill="#1f2937"/><circle cx="282" cy="170" r="20" fill="#374151"/><circle cx="282" cy="170" r="9" fill="#4b5563"/><circle cx="282" cy="170" r="3" fill="#9ca3af"/>
+    <!-- Tesla T badge -->
+    <path d="M195 128 L205 128 L202 140 L198 140 Z" fill="white"/><line x1="192" y1="128" x2="208" y2="128" stroke="white" stroke-width="2.5"/>
+    <!-- DRL -->
+    <path d="M58 142 L80 136" stroke="#fef9c3" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M342 142 L320 136" stroke="#fca5a5" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="200" y="207" text-anchor="middle" fill="#9ca3af" font-size="11" font-family="sans-serif">Tesla Model 3 2024</text>
+  </svg>`,
+
+  v4: `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#e2e8f0"/></linearGradient>
+    <linearGradient id="body4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c0c9d4"/><stop offset="100%" stop-color="#8a9bb0"/></linearGradient></defs>
+    <rect width="400" height="220" fill="url(#sky4)"/>
+    <rect y="170" width="400" height="50" fill="#374151"/>
+    <ellipse cx="200" cy="172" rx="190" ry="6" fill="rgba(0,0,0,0.15)"/>
+    <!-- Mercedes E-Class - silver prestige -->
+    <ellipse cx="200" cy="168" rx="148" ry="8" fill="rgba(0,0,0,0.2)"/>
+    <rect x="52" y="120" width="296" height="50" rx="7" fill="url(#body4)"/>
+    <path d="M88 120 Q98 84 128 76 L272 76 Q302 84 312 120 Z" fill="#d1dae3"/>
+    <rect x="52" y="125" width="296" height="7" fill="#94a3b8"/>
+    <!-- windows -->
+    <path d="M103 118 Q110 86 128 80 L185 80 L185 118 Z" fill="#bae6fd" opacity="0.75"/>
+    <path d="M195 80 L272 80 Q290 86 297 118 L195 118 Z" fill="#bae6fd" opacity="0.75"/>
+    <line x1="190" y1="80" x2="190" y2="118" stroke="#94a3b8" stroke-width="2.5"/>
+    <!-- Mercedes 3-pointed star -->
+    <circle cx="200" cy="128" r="10" fill="#c0c9d4" stroke="#64748b" stroke-width="1"/>
+    <path d="M200 118 L203 126 L200 128 L197 126 Z" fill="#334155"/>
+    <path d="M191 133 L198 127 L200 128 L199 131 Z" fill="#334155"/>
+    <path d="M209 133 L202 127 L200 128 L201 131 Z" fill="#334155"/>
+    <!-- grille -->
+    <path d="M160 140 Q200 135 240 140" stroke="#94a3b8" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <!-- wheels -->
+    <circle cx="116" cy="170" r="28" fill="#1f2937"/><circle cx="116" cy="170" r="20" fill="#374151"/><circle cx="116" cy="170" r="10" fill="#64748b"/><circle cx="116" cy="170" r="4" fill="#94a3b8"/>
+    <circle cx="284" cy="170" r="28" fill="#1f2937"/><circle cx="284" cy="170" r="20" fill="#374151"/><circle cx="284" cy="170" r="10" fill="#64748b"/><circle cx="284" cy="170" r="4" fill="#94a3b8"/>
+    <text x="200" y="207" text-anchor="middle" fill="#9ca3af" font-size="11" font-family="sans-serif">Mercedes E-Class 2023</text>
+  </svg>`,
+
+  v5: `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="sky5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f0fdf4"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient></defs>
+    <rect width="400" height="220" fill="url(#sky5)"/>
+    <rect y="170" width="400" height="50" fill="#374151"/>
+    <ellipse cx="200" cy="172" rx="190" ry="6" fill="rgba(0,0,0,0.15)"/>
+    <!-- VW Transporter - white, boxy, tall -->
+    <ellipse cx="200" cy="168" rx="158" ry="9" fill="rgba(0,0,0,0.2)"/>
+    <rect x="42" y="88" width="316" height="82" rx="6" fill="#f8fafc"/>
+    <rect x="42" y="88" width="316" height="10" fill="#e2e8f0"/>
+    <!-- side windows row -->
+    <rect x="90" y="98" width="55" height="35" rx="4" fill="#7dd3fc" opacity="0.7"/>
+    <rect x="155" y="98" width="55" height="35" rx="4" fill="#7dd3fc" opacity="0.7"/>
+    <rect x="220" y="98" width="55" height="35" rx="4" fill="#7dd3fc" opacity="0.7"/>
+    <!-- front -->
+    <rect x="42" y="115" width="48" height="55" rx="4" fill="#f1f5f9"/>
+    <rect x="50" y="120" width="32" height="22" rx="3" fill="#93c5fd" opacity="0.8"/>
+    <!-- VW badge -->
+    <circle cx="66" cy="145" r="9" fill="#1d4ed8"/><text x="66" y="149" text-anchor="middle" fill="white" font-size="9" font-weight="bold">VW</text>
+    <!-- lights front -->
+    <rect x="44" y="118" width="18" height="10" rx="2" fill="#fef9c3"/>
+    <!-- wheels -->
+    <circle cx="110" cy="170" r="30" fill="#1f2937"/><circle cx="110" cy="170" r="22" fill="#374151"/><circle cx="110" cy="170" r="11" fill="#4b5563"/><circle cx="110" cy="170" r="4" fill="#9ca3af"/>
+    <circle cx="290" cy="170" r="30" fill="#1f2937"/><circle cx="290" cy="170" r="22" fill="#374151"/><circle cx="290" cy="170" r="11" fill="#4b5563"/><circle cx="290" cy="170" r="4" fill="#9ca3af"/>
+    <text x="200" y="208" text-anchor="middle" fill="#9ca3af" font-size="11" font-family="sans-serif">Volkswagen Transporter 2022</text>
+  </svg>`,
+
+  v6: `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="sky6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fde68a"/></linearGradient></defs>
+    <rect width="400" height="220" fill="url(#sky6)"/>
+    <!-- Desert/orange tones for the Duster -->
+    <rect y="170" width="400" height="50" fill="#92400e"/>
+    <ellipse cx="200" cy="172" rx="190" ry="7" fill="rgba(0,0,0,0.2)"/>
+    <!-- Renault Duster - orange, rugged SUV with higher clearance -->
+    <ellipse cx="200" cy="168" rx="148" ry="9" fill="rgba(0,0,0,0.25)"/>
+    <rect x="52" y="100" width="296" height="70" rx="7" fill="#ea580c"/>
+    <path d="M85 100 Q95 72 122 65 L278 65 Q305 72 315 100 Z" fill="#f97316"/>
+    <rect x="52" y="106" width="296" height="8" fill="#c2410c"/>
+    <!-- windows -->
+    <path d="M100 98 Q108 72 124 68 L182 68 L182 98 Z" fill="#7dd3fc" opacity="0.65"/>
+    <path d="M192 68 L276 68 Q292 72 300 98 L192 98 Z" fill="#7dd3fc" opacity="0.65"/>
+    <line x1="187" y1="68" x2="187" y2="98" stroke="#c2410c" stroke-width="3"/>
+    <!-- Renault diamond badge -->
+    <polygon points="200,116 207,123 200,130 193,123" fill="white" stroke="#f97316" stroke-width="1"/>
+    <!-- grille -->
+    <path d="M155 138 L245 138" stroke="#7c2d12" stroke-width="5" stroke-linecap="round"/>
+    <path d="M162 144 L238 144" stroke="#7c2d12" stroke-width="3" stroke-linecap="round"/>
+    <!-- bigger wheels (4x4) -->
+    <circle cx="112" cy="170" r="32" fill="#1c1917"/><circle cx="112" cy="170" r="24" fill="#292524"/><circle cx="112" cy="170" r="12" fill="#57534e"/><circle cx="112" cy="170" r="4" fill="#a8a29e"/>
+    <circle cx="288" cy="170" r="32" fill="#1c1917"/><circle cx="288" cy="170" r="24" fill="#292524"/><circle cx="288" cy="170" r="12" fill="#57534e"/><circle cx="288" cy="170" r="4" fill="#a8a29e"/>
+    <!-- headlights -->
+    <rect x="54" y="120" width="22" height="12" rx="3" fill="#fef9c3"/>
+    <rect x="324" y="120" width="22" height="12" rx="3" fill="#fca5a5"/>
+    <text x="200" y="208" text-anchor="middle" fill="#9ca3af" font-size="11" font-family="sans-serif">Renault Duster 4x4 2023</text>
+  </svg>`,
+
+  v7: `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="sky7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#eff6ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient>
+    <linearGradient id="body7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs>
+    <rect width="400" height="220" fill="url(#sky7)"/>
+    <rect y="170" width="400" height="50" fill="#374151"/>
+    <ellipse cx="200" cy="172" rx="190" ry="6" fill="rgba(0,0,0,0.15)"/>
+    <!-- Peugeot 308 - blue, sporty hatchback -->
+    <ellipse cx="200" cy="168" rx="143" ry="8" fill="rgba(0,0,0,0.2)"/>
+    <rect x="57" y="122" width="286" height="48" rx="6" fill="url(#body7)"/>
+    <path d="M92 122 Q102 85 132 78 L268 78 Q298 85 308 122 Z" fill="#60a5fa"/>
+    <rect x="57" y="126" width="286" height="7" fill="#1d4ed8"/>
+    <!-- windows -->
+    <path d="M107 120 Q114 87 132 80 L182 80 L182 120 Z" fill="#bae6fd" opacity="0.7"/>
+    <path d="M192 80 L268 80 Q286 87 293 120 L192 120 Z" fill="#bae6fd" opacity="0.7"/>
+    <line x1="187" y1="80" x2="187" y2="120" stroke="#1e40af" stroke-width="2.5"/>
+    <!-- Peugeot lion badge -->
+    <circle cx="200" cy="130" r="9" fill="white"/><text x="200" y="134" text-anchor="middle" fill="#1d4ed8" font-size="9" font-weight="bold">P</text>
+    <!-- LED strip -->
+    <path d="M62 128 Q80 122 96 124" stroke="#fef9c3" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M338 128 Q320 122 304 124" stroke="#fca5a5" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- hybrid badge -->
+    <rect x="155" y="150" width="42" height="14" rx="3" fill="#16a34a"/><text x="176" y="161" text-anchor="middle" fill="white" font-size="8" font-weight="bold">HYBRID</text>
+    <!-- wheels -->
+    <circle cx="116" cy="170" r="27" fill="#1f2937"/><circle cx="116" cy="170" r="19" fill="#374151"/><circle cx="116" cy="170" r="9" fill="#4b5563"/><circle cx="116" cy="170" r="3" fill="#9ca3af"/>
+    <circle cx="284" cy="170" r="27" fill="#1f2937"/><circle cx="284" cy="170" r="19" fill="#374151"/><circle cx="284" cy="170" r="9" fill="#4b5563"/><circle cx="284" cy="170" r="3" fill="#9ca3af"/>
+    <text x="200" y="207" text-anchor="middle" fill="#9ca3af" font-size="11" font-family="sans-serif">Peugeot 308 Hybrid 2024</text>
+  </svg>`,
+
+  v8: `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="sky8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#f1f5f9"/></linearGradient>
+    <linearGradient id="body8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#cbd5e1"/></linearGradient></defs>
+    <rect width="400" height="220" fill="url(#sky8)"/>
+    <rect y="170" width="400" height="50" fill="#374151"/>
+    <ellipse cx="200" cy="172" rx="190" ry="6" fill="rgba(0,0,0,0.15)"/>
+    <!-- Range Rover Sport - white/pearl, very premium tall SUV -->
+    <ellipse cx="200" cy="168" rx="152" ry="9" fill="rgba(0,0,0,0.2)"/>
+    <rect x="48" y="98" width="304" height="72" rx="8" fill="url(#body8)"/>
+    <path d="M82 98 Q92 66 120 58 L280 58 Q308 66 318 98 Z" fill="#f8fafc"/>
+    <rect x="48" y="104" width="304" height="8" fill="#e2e8f0"/>
+    <!-- panoramic roof -->
+    <path d="M118 97 Q125 62 145 60 L255 60 Q275 62 282 97 Z" fill="#334155" opacity="0.5"/>
+    <!-- windows -->
+    <path d="M98 97 Q105 68 120 62 L168 62 L168 97 Z" fill="#bae6fd" opacity="0.6"/>
+    <path d="M175 62 L230 62 Q250 68 255 97 L175 97 Z" fill="#bae6fd" opacity="0.6"/>
+    <line x1="172" y1="62" x2="172" y2="97" stroke="#cbd5e1" stroke-width="2"/>
+    <!-- Land Rover badge -->
+    <rect x="175" y="125" width="50" height="12" rx="2" fill="#1e3a5f"/><text x="200" y="134" text-anchor="middle" fill="#fbbf24" font-size="7" font-weight="bold">LAND ROVER</text>
+    <!-- grille - prominent -->
+    <rect x="155" y="138" width="90" height="22" rx="4" fill="#1e3a5f"/>
+    <line x1="200" y1="139" x2="200" y2="159" stroke="#334155" stroke-width="1.5"/>
+    <line x1="175" y1="144" x2="225" y2="144" stroke="#334155" stroke-width="1.5"/>
+    <line x1="175" y1="150" x2="225" y2="150" stroke="#334155" stroke-width="1.5"/>
+    <line x1="175" y1="156" x2="225" y2="156" stroke="#334155" stroke-width="1.5"/>
+    <!-- headlights -->
+    <path d="M52 115 Q65 108 85 112" stroke="#fef9c3" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M348 115 Q335 108 315 112" stroke="#fca5a5" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- big wheels -->
+    <circle cx="112" cy="170" r="32" fill="#1f2937"/><circle cx="112" cy="170" r="23" fill="#374151"/><circle cx="112" cy="170" r="12" fill="#64748b"/><circle cx="112" cy="170" r="5" fill="#94a3b8"/>
+    <circle cx="288" cy="170" r="32" fill="#1f2937"/><circle cx="288" cy="170" r="23" fill="#374151"/><circle cx="288" cy="170" r="12" fill="#64748b"/><circle cx="288" cy="170" r="5" fill="#94a3b8"/>
+    <text x="200" y="208" text-anchor="middle" fill="#9ca3af" font-size="11" font-family="sans-serif">Range Rover Sport 2024</text>
+  </svg>`
+};
+
+function getVehicleThumb(v) {
+  if (VEHICLE_IMGS[v.id]) {
+    return `<div style="width:100%;height:100%">${VEHICLE_IMGS[v.id]}</div>`;
+  }
+  return `<span style="font-size:5rem">${v.emoji}</span>`;
+}
+function getVehicleDetail(v) {
+  if (VEHICLE_IMGS[v.id]) {
+    return `<div style="width:100%;height:100%">${VEHICLE_IMGS[v.id]}</div>`;
+  }
+  return `<span style="font-size:7rem">${v.emoji}</span>`;
+}
+
+const DEFAULT_VEHICLES = [
+  { id:'v1', name:'Toyota Camry', cat:'Sedan', year:2023, price:350, fuel:'Petrol', trans:'Automatic', seats:5, mileage:'8,200 km', desc:'Comfortable mid-size sedan, perfect for business travel and city exploration. Spacious interior with modern infotainment.', emoji:'🚗', maint:null },
+  { id:'v2', name:'BMW X5 xDrive', cat:'SUV', year:2024, price:780, fuel:'Diesel', trans:'Automatic', seats:5, mileage:'3,400 km', desc:'Premium SUV with panoramic sunroof, Harman Kardon sound and adaptive cruise. The ideal companion for long-distance road trips.', emoji:'🚙', maint:null },
+  { id:'v3', name:'Tesla Model 3', cat:'Electric', year:2024, price:620, fuel:'Electric', trans:'Automatic', seats:5, mileage:'5,100 km', desc:'Long-range electric with Autopilot. Zero emissions, over-the-air updates, and ultra-fast supercharging. 580 km range.', emoji:'⚡', maint:null },
+  { id:'v4', name:'Mercedes E-Class', cat:'Luxury', year:2023, price:950, fuel:'Petrol', trans:'Automatic', seats:5, mileage:'11,800 km', desc:'Executive luxury sedan. Burmester 3D surround sound, massaging front seats and semi-autonomous driving assist.', emoji:'🏎️', maint:null },
+  { id:'v5', name:'Volkswagen Transporter', cat:'Van', year:2022, price:420, fuel:'Diesel', trans:'Manual', seats:9, mileage:'27,400 km', desc:'9-seat people carrier ideal for groups, family trips and airport transfers. High roof, generous luggage space.', emoji:'🚐', maint:null },
+  { id:'v6', name:'Renault Duster 4x4', cat:'SUV', year:2023, price:295, fuel:'Diesel', trans:'Manual', seats:5, mileage:'14,200 km', desc:'Rugged off-road SUV at an accessible price. Ideal for mountain terrain and Sahara excursions. Excellent ground clearance.', emoji:'🚙', maint:null },
+  { id:'v7', name:'Peugeot 308 Hybrid', cat:'Sedan', year:2024, price:315, fuel:'Hybrid', trans:'Automatic', seats:5, mileage:'2,900 km', desc:'Modern plug-in hybrid with panoramic digital cockpit. 60 km electric range, low emissions sticker included.', emoji:'🚗', maint:null },
+  { id:'v8', name:'Range Rover Sport', cat:'Luxury', year:2024, price:1150, fuel:'Petrol', trans:'Automatic', seats:5, mileage:'1,200 km', desc:'The ultimate luxury SUV. Air suspension, head-up display, Meridian sound and unmatched off-road pedigree.', emoji:'🏎️', maint:null }
+];
+
+// ── Lecture DB ──────────────────────────────────────────
+function dbLoad() {
+  try {
+    const raw = localStorage.getItem(DB_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  // Première visite : on initialise avec les véhicules par défaut
+  const fresh = { vehicles: DEFAULT_VEHICLES, bookings: [], notifs: [], nextBid: 1, nextVid: 9 };
+  dbSave(fresh);
+  return fresh;
+}
+
+// ── Écriture DB + déclenchement sync ───────────────────
+function dbSave(data) {
+  localStorage.setItem(DB_KEY, JSON.stringify(data));
+  // Notifie les autres onglets via un timestamp
+  localStorage.setItem(DB_KEY + '_sync', Date.now().toString());
+}
+
+// ── Accesseurs raccourcis ───────────────────────────────
+function getVehicles()  { return dbLoad().vehicles; }
+function getBookings()  { return dbLoad().bookings; }
+function getNotifs()    { return dbLoad().notifs; }
+
+function setVehicles(v)  { const d=dbLoad(); d.vehicles=v;  dbSave(d); }
+function setBookings(b)  { const d=dbLoad(); d.bookings=b;  dbSave(d); }
+function setNotifs(n)    { const d=dbLoad(); d.notifs=n;    dbSave(d); }
+
+function nextBid() {
+  const d=dbLoad(); const id='BK-'+String(d.nextBid).padStart(4,'0');
+  d.nextBid++; dbSave(d); return id;
+}
+function nextVid() {
+  const d=dbLoad(); const id='v'+d.nextVid;
+  d.nextVid++; dbSave(d); return id;
+}
+
+// ════════════════════════════════════
+//  SESSION (non persisté)
+// ════════════════════════════════════
+const S = {
+  loggedIn: false,
+  activeView: 'home',
+  activePanel: 'dashboard',
+  catFilter: 'all',
+  selectedVid: null,
+  theme: localStorage.getItem('driveease_theme') || 'light'
+};
+
+// ════════════════════════════════════
+//  SYNCHRONISATION CROSS-ONGLETS
+//  Si l'admin modifie dans un onglet, le locataire
+//  dans un autre onglet voit les changements instantanément
+// ════════════════════════════════════
+window.addEventListener('storage', (e) => {
+  if (e.key !== DB_KEY + '_sync') return;
+  // DB modifiée dans un autre onglet → on re-render la vue courante
+  onDbChange();
+});
+
+function onDbChange() {
+  if (S.activeView === 'home')   renderFleet();
+  if (S.activeView === 'detail') {
+    // Recharger le statut du véhicule affiché
+    const v = getVehicles().find(x => x.id === S.selectedVid);
+    if (v) refreshDetailStatus(v);
+  }
+  if (S.activeView === 'admin') {
+    if (S.activePanel === 'dashboard')     renderDash();
+    if (S.activePanel === 'fleet')         renderAdminFleet();
+    if (S.activePanel === 'bookings')      renderAdminBookings();
+    if (S.activePanel === 'notifications') renderNotifs();
+  }
+  refreshBadges();
+}
+
+// Polling de sécurité toutes les 3s (pour le même onglet ouvert en deux fenêtres)
+setInterval(() => { if(S.activeView !== 'login') onDbChange(); }, 3000);
+
+// ════════════════════════════════════
+//  THEME
+// ════════════════════════════════════
+function applyTheme() {
+  document.body.setAttribute('data-theme', S.theme);
+  document.getElementById('themBtn').textContent = S.theme === 'dark' ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  S.theme = S.theme === 'light' ? 'dark' : 'light';
+  localStorage.setItem('driveease_theme', S.theme);
+  applyTheme();
+}
+
+// ════════════════════════════════════
+//  VIEWS
+// ════════════════════════════════════
+function goView(v) {
+  if (v === 'admin' && !S.loggedIn) { goView('login'); return; }
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-' + v).classList.add('active');
+  S.activeView = v;
+  if (v === 'home')  renderFleet();
+  if (v === 'admin') { adminOpenPanel(S.activePanel); refreshBadges(); }
+  document.getElementById('navNotifBtn').style.display = S.loggedIn ? '' : 'none';
+}
+
+function scrollToContact() {
+  goView('home');
+  setTimeout(() => document.getElementById('contactSection').scrollIntoView({ behavior: 'smooth' }), 100);
+}
+
+// ════════════════════════════════════
+//  AUTH
+// ════════════════════════════════════
+function doLogin() {
+  const u = document.getElementById('lu').value.trim();
+  const p = document.getElementById('lp').value.trim();
+  if (u === 'admin' && p === 'admin123') {
+    S.loggedIn = true;
+    document.getElementById('adminNavBtn').textContent = '⚙️ Admin';
+    document.getElementById('navNotifBtn').style.display = '';
+    document.getElementById('lerr').style.display = 'none';
+    goView('admin');
+  } else {
+    document.getElementById('lerr').style.display = 'block';
+  }
+}
+function logout() {
+  S.loggedIn = false;
+  document.getElementById('adminNavBtn').textContent = 'Admin';
+  goView('home');
+}
+
+// ════════════════════════════════════
+//  ADMIN PANELS
+// ════════════════════════════════════
+const PANELS = ['dashboard', 'fleet', 'bookings', 'notifications'];
+function adminOpenPanel(p) {
+  PANELS.forEach(x => {
+    document.getElementById('panel-' + x).classList.toggle('on', x === p);
+    const sl = document.getElementById('sl-' + x);
+    if (sl) sl.classList.toggle('on', x === p);
+  });
+  S.activePanel = p;
+  if (p === 'dashboard')     renderDash();
+  if (p === 'fleet')         renderAdminFleet();
+  if (p === 'bookings')      renderAdminBookings();
+  if (p === 'notifications') renderNotifs();
+  goView('admin');
+}
+
+// ════════════════════════════════════
+//  BADGES
+// ════════════════════════════════════
+function refreshBadges() {
+  const unread  = getNotifs().filter(n => n.unread).length;
+  const pending = getBookings().filter(b => b.status === 'pending').length;
+  const dot = document.getElementById('navDot');
+  if (dot) dot.classList.toggle('on', unread > 0);
+  const sdN = document.getElementById('sd-notifs');
+  if (sdN) { sdN.textContent = unread;  sdN.classList.toggle('on', unread > 0); }
+  const sdB = document.getElementById('sd-bookings');
+  if (sdB) { sdB.textContent = pending; sdB.classList.toggle('on', pending > 0); }
+}
+
+// ════════════════════════════════════
+//  DISPONIBILITÉ
+// ════════════════════════════════════
+function vStatus(v, from, to) {
+  if (v.maint) {
+    if (from && to) {
+      const mf = new Date(v.maint.from);
+      const mt = v.maint.to ? new Date(v.maint.to) : new Date('2099-01-01');
+      if (new Date(from) <= mt && new Date(to) >= mf)
+        return { blocked: true, reason: v.maint.reason, type: 'maint' };
+    } else {
+      return { blocked: true, reason: v.maint.reason, type: 'maint' };
+    }
+  }
+  if (from && to) {
+    for (const b of getBookings()) {
+      if (b.vid !== v.id || b.status === 'rejected') continue;
+      const bf = new Date(b.from), bt = new Date(b.to);
+      if (new Date(from) <= bt && new Date(to) >= bf)
+        return { blocked: true, reason: `Already booked ${b.from} → ${b.to}`, type: 'booked' };
+    }
+  }
+  return { blocked: false };
+}
+
+// ════════════════════════════════════
+//  FLEET (PUBLIC)
+// ════════════════════════════════════
+function filterCat(el) {
+  document.querySelectorAll('.f-chip').forEach(c => c.classList.remove('on'));
+  el.classList.add('on');
+  S.catFilter = el.dataset.cat;
+  renderFleet();
+}
+
+function renderFleet() {
+  const g = document.getElementById('fleetGrid');
+  if (!g) return;
+  const q = (document.getElementById('searchInp')?.value || '').toLowerCase();
+  const vehicles = getVehicles();
+  const vv = vehicles.filter(v => {
+    const mc = S.catFilter === 'all' || v.cat === S.catFilter;
+    const ms = !q || v.name.toLowerCase().includes(q) || v.cat.toLowerCase().includes(q) || v.fuel.toLowerCase().includes(q);
+    return mc && ms;
+  });
+  if (!vv.length) {
+    g.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="ei">🔍</div><p>No vehicles match your search.</p></div>`;
+    return;
+  }
+  g.innerHTML = vv.map(v => {
+    const blocked = v.maint;
+    return `<div class="v-card" onclick="showDetail('${v.id}')">
+      <div class="v-card-thumb">
+        ${getVehicleThumb(v)}
+        <span class="v-card-cat">${v.cat}</span>
+        <span class="v-card-status ${blocked ? 's-unavail' : 's-avail'}">${blocked ? 'Unavailable' : 'Available'}</span>
+      </div>
+      <div class="v-card-body">
+        <div class="v-card-name">${v.name}</div>
+        <div class="v-card-meta">${v.year} · ${v.fuel} · ${v.trans} · ${v.seats} seats</div>
+        <div class="v-card-footer">
+          <div class="v-price">${v.price} MAD<small> / day</small></div>
+          <button class="v-btn-quick" onclick="event.stopPropagation();showDetail('${v.id}')">Book →</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════
+//  VEHICLE DETAIL
+// ════════════════════════════════════
+function showDetail(id) {
+  S.selectedVid = id;
+  const v = getVehicles().find(x => x.id === id);
+  if (!v) return;
+  const spill = v.maint
+    ? `<div class="status-pill sp-no" id="detailStatusPill">🔒 Unavailable — ${v.maint.reason}</div>`
+    : `<div class="status-pill sp-ok" id="detailStatusPill">✅ Available for rental</div>`;
+
+  document.getElementById('detailContent').innerHTML = `
+    <div>
+      <div class="detail-visual">
+        ${getVehicleDetail(v)}
+        <span class="detail-visual-badge">${v.year} · ${v.cat}</span>
+      </div>
+    </div>
+    <div>
+      <div class="detail-heading">${v.name}</div>
+      <div class="detail-sub2">${v.year} · ${v.cat} · ${v.fuel}</div>
+      ${spill}
+      <div class="detail-specs">
+        <div class="dspec"><div class="dspec-lbl">Fuel type</div><div class="dspec-val">${v.fuel}</div></div>
+        <div class="dspec"><div class="dspec-lbl">Transmission</div><div class="dspec-val">${v.trans}</div></div>
+        <div class="dspec"><div class="dspec-lbl">Seats</div><div class="dspec-val">${v.seats} passengers</div></div>
+        <div class="dspec"><div class="dspec-lbl">Mileage</div><div class="dspec-val">${v.mileage}</div></div>
+      </div>
+      <div class="detail-price">${v.price} MAD<small> / day</small></div>
+      <div class="detail-desc">${v.desc}</div>
+      <div class="bk-form" id="bkForm">
+        <div class="bk-form-title">📅 Request a Rental</div>
+        <div class="row2">
+          <div class="fg"><label>From date</label><input type="date" id="bk-from" onchange="checkAvail()"/></div>
+          <div class="fg"><label>To date</label><input type="date" id="bk-to" onchange="checkAvail()"/></div>
+        </div>
+        <div class="avail-msg" id="availMsg"></div>
+        <div class="bk-section-divider">Personal Information</div>
+        <div class="row2">
+          <div class="fg"><label>Full name</label><input id="bk-name" placeholder="Mohammed El Idrissi"/></div>
+          <div class="fg"><label>Phone / WhatsApp</label><input id="bk-phone" placeholder="+212 6XX XXX XXX"/></div>
+        </div>
+        <div class="row2">
+          <div class="fg"><label>Email address</label><input id="bk-email" placeholder="you@email.com"/></div>
+          <div class="fg"><label>City of residence</label><input id="bk-city" placeholder="Tangier"/></div>
+        </div>
+        <div class="bk-section-divider">Payment (Secured — for verification only)</div>
+        <div class="row2">
+          <div class="fg"><label>Card number</label><input id="bk-card" placeholder="•••• •••• •••• ••••" maxlength="19" oninput="fmtCard(this)"/></div>
+          <div class="fg"><label>Expiry</label><input id="bk-exp" placeholder="MM/YY" maxlength="5"/></div>
+        </div>
+        <button class="btn-submit" onclick="submitBooking('${v.id}')">Send Rental Request →</button>
+      </div>
+    </div>`;
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('bk-from').min = today;
+  document.getElementById('bk-to').min = today;
+  goView('detail');
+}
+
+// Mise à jour du statut dans la fiche sans tout re-rendre
+function refreshDetailStatus(v) {
+  const pill = document.getElementById('detailStatusPill');
+  if (!pill) return;
+  if (v.maint) {
+    pill.className = 'status-pill sp-no';
+    pill.textContent = `🔒 Unavailable — ${v.maint.reason}`;
+  } else {
+    pill.className = 'status-pill sp-ok';
+    pill.textContent = '✅ Available for rental';
+  }
+  // Re-vérifier la disponibilité si des dates sont déjà saisies
+  checkAvail();
+}
+
+function fmtCard(i) {
+  let v = i.value.replace(/\D/g, '').substring(0, 16);
+  i.value = v.replace(/(.{4})/g, '$1 ').trim();
+}
+
+function checkAvail() {
+  const vehicles = getVehicles();
+  const v = vehicles.find(x => x.id === S.selectedVid);
+  if (!v) return;
+  const fr = document.getElementById('bk-from')?.value;
+  const to = document.getElementById('bk-to')?.value;
+  const m = document.getElementById('availMsg');
+  if (!m) return;
+  if (!fr || !to) { m.className = 'avail-msg'; return; }
+  if (new Date(to) <= new Date(fr)) {
+    m.textContent = '⚠️ End date must be after start date.';
+    m.className = 'avail-msg warn';
+    return;
+  }
+  const st = vStatus(v, fr, to);
+  if (st.blocked) {
+    m.textContent = '🚫 Not available: ' + st.reason;
+    m.className = 'avail-msg err';
+  } else {
+    const d = Math.ceil((new Date(to) - new Date(fr)) / 86400000);
+    m.textContent = `✅ Available! ${d} day${d > 1 ? 's' : ''} · Estimated total: ${(d * v.price).toLocaleString()} MAD`;
+    m.className = 'avail-msg ok';
+  }
+}
+
+function submitBooking(vid) {
+  const vehicles = getVehicles();
+  const v = vehicles.find(x => x.id === vid);
+  const fr  = document.getElementById('bk-from').value;
+  const to  = document.getElementById('bk-to').value;
+  const nm  = document.getElementById('bk-name').value.trim();
+  const ph  = document.getElementById('bk-phone').value.trim();
+  const em  = document.getElementById('bk-email').value.trim();
+  const cy  = document.getElementById('bk-city').value.trim();
+  const cd  = document.getElementById('bk-card').value.trim();
+  const ex  = document.getElementById('bk-exp').value.trim();
+  if (!fr || !to || !nm || !ph || !em || !cy || !cd || !ex) {
+    alert('Please fill in all fields before submitting.'); return;
+  }
+  if (new Date(to) <= new Date(fr)) { alert('End date must be after start date.'); return; }
+  const st = vStatus(v, fr, to);
+  if (st.blocked) { alert('Cannot submit: ' + st.reason); return; }
+  const days = Math.ceil((new Date(to) - new Date(fr)) / 86400000);
+  const bid = nextBid();
+  const bk = {
+    id: bid, vid, vname: v.name, vemoji: v.emoji,
+    from: fr, to, days, total: days * v.price,
+    name: nm, phone: ph, email: em, city: cy,
+    card: cd.replace(/\d(?=\d{4})/g, '•'), exp: ex,
+    status: 'pending',
+    at: new Date().toLocaleString('en-GB')
+  };
+  // ── Écriture DB ──
+  const bookings = getBookings();
+  bookings.unshift(bk);
+  setBookings(bookings);
+
+  const notifs = getNotifs();
+  notifs.unshift({
+    id: 'N' + Date.now(), bid,
+    title: `New request — ${v.name}`,
+    body: `${nm} (${cy}) wants to rent from ${fr} to ${to} (${days} days). Total: ${(days * v.price).toLocaleString()} MAD.`,
+    unread: true,
+    at: new Date().toLocaleString('en-GB')
+  });
+  setNotifs(notifs);
+  // ─────────────────
+
+  refreshBadges();
+  document.getElementById('bkForm').innerHTML = `
+    <div class="bk-success">
+      <div class="icon">✅</div>
+      <div class="title">Request sent successfully!</div>
+      <div class="sub">Reference: <strong>${bid}</strong> — Our team will contact you within a few hours to confirm your booking.</div>
+    </div>`;
+}
+
+// ════════════════════════════════════
+//  ADMIN DASHBOARD
+// ════════════════════════════════════
+function renderDash() {
+  const vehicles = getVehicles();
+  const bookings = getBookings();
+  const tot   = vehicles.length;
+  const avail = vehicles.filter(v => !v.maint).length;
+  const pend  = bookings.filter(b => b.status === 'pending').length;
+  const rev   = bookings.filter(b => b.status === 'confirmed').reduce((s, b) => s + b.total, 0);
+  document.getElementById('statsRow').innerHTML = `
+    <div class="stat-box"><div class="stat-box-lbl">Total Vehicles</div><div class="stat-box-val">${tot}</div><div class="stat-box-sub">${avail} available</div></div>
+    <div class="stat-box"><div class="stat-box-lbl">Pending Requests</div><div class="stat-box-val">${pend}</div><div class="stat-box-sub">awaiting action</div></div>
+    <div class="stat-box"><div class="stat-box-lbl">Total Bookings</div><div class="stat-box-val">${bookings.length}</div></div>
+    <div class="stat-box"><div class="stat-box-lbl">Confirmed Revenue</div><div class="stat-box-val">${rev.toLocaleString()}</div><div class="stat-box-sub">MAD</div></div>`;
+  const rec = bookings.slice(0, 5);
+  document.getElementById('dashRecent').innerHTML = rec.length
+    ? `<div class="tbl-wrap"><table><thead><tr><th>Ref</th><th>Vehicle</th><th>Customer</th><th>Dates</th><th>Status</th><th></th></tr></thead><tbody>
+      ${rec.map(b => `<tr>
+        <td><span class="tag tag-blue">${b.id}</span></td>
+        <td>${b.vemoji} ${b.vname}</td>
+        <td>${b.name}</td>
+        <td>${b.from} → ${b.to}</td>
+        <td><span class="tag ${b.status === 'pending' ? 'tag-yellow' : b.status === 'confirmed' ? 'tag-green' : 'tag-red'}">${b.status}</span></td>
+        <td><button class="btn" onclick="openBookingDetail('${b.id}')">Details</button></td>
+      </tr>`).join('')}
+      </tbody></table></div>`
+    : `<div class="empty-state"><div class="ei">📋</div><p>No booking requests yet.</p></div>`;
+}
+
+// ════════════════════════════════════
+//  ADMIN FLEET
+// ════════════════════════════════════
+function renderAdminFleet() {
+  document.getElementById('adminFleetWrap').innerHTML =
+    `<table><thead><tr><th>Vehicle</th><th>Category</th><th>Year</th><th>Price/day</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+    ${getVehicles().map(v => {
+      const sb = v.maint
+        ? `<span class="tag tag-red">Unavailable</span><br><small style="color:var(--ink4);font-size:0.7rem">${v.maint.reason}</small>`
+        : `<span class="tag tag-green">Available</span>`;
+      return `<tr>
+        <td>${v.emoji} <strong>${v.name}</strong></td>
+        <td>${v.cat}</td><td>${v.year}</td>
+        <td><strong>${v.price}</strong> MAD</td>
+        <td>${sb}</td>
+        <td><div class="act-row">
+          <button class="btn" onclick="openEditVehicle('${v.id}')">✏️ Edit</button>
+          <button class="btn btn-w" onclick="openMaintModal('${v.id}')">🔧 Status</button>
+          <button class="btn btn-d" onclick="delVehicle('${v.id}')">🗑️</button>
+        </div></td>
+      </tr>`;
+    }).join('')}
+    </tbody></table>`;
+}
+
+// ════════════════════════════════════
+//  VEHICLE MODAL
+// ════════════════════════════════════
+function openAddVehicle() {
+  document.getElementById('vm-title').textContent = 'Add Vehicle';
+  ['name','year','price','seats','mileage','desc'].forEach(k => document.getElementById('vm-'+k).value = '');
+  document.getElementById('vm-id').value = '';
+  openModal('m-vehicle');
+}
+function openEditVehicle(id) {
+  const v = getVehicles().find(x => x.id === id);
+  document.getElementById('vm-title').textContent = 'Edit Vehicle';
+  document.getElementById('vm-name').value  = v.name;
+  document.getElementById('vm-year').value  = v.year;
+  document.getElementById('vm-price').value = v.price;
+  document.getElementById('vm-seats').value = v.seats;
+  document.getElementById('vm-mileage').value = v.mileage;
+  document.getElementById('vm-desc').value  = v.desc;
+  document.getElementById('vm-cat').value   = v.cat;
+  document.getElementById('vm-fuel').value  = v.fuel;
+  document.getElementById('vm-trans').value = v.trans;
+  document.getElementById('vm-emoji').value = v.emoji;
+  document.getElementById('vm-id').value    = id;
+  openModal('m-vehicle');
+}
+function saveVehicle() {
+  const eid = document.getElementById('vm-id').value;
+  const d = {
+    name:  document.getElementById('vm-name').value.trim(),
+    cat:   document.getElementById('vm-cat').value,
+    year:  parseInt(document.getElementById('vm-year').value) || 2024,
+    price: parseInt(document.getElementById('vm-price').value) || 300,
+    fuel:  document.getElementById('vm-fuel').value,
+    trans: document.getElementById('vm-trans').value,
+    seats: parseInt(document.getElementById('vm-seats').value) || 5,
+    mileage: document.getElementById('vm-mileage').value.trim() || 'N/A',
+    desc:  document.getElementById('vm-desc').value.trim(),
+    emoji: document.getElementById('vm-emoji').value
+  };
+  if (!d.name) { alert('Vehicle name is required.'); return; }
+  const vehicles = getVehicles();
+  if (eid) {
+    const i = vehicles.findIndex(v => v.id === eid);
+    vehicles[i] = { ...vehicles[i], ...d };
+  } else {
+    vehicles.push({ id: nextVid(), maint: null, ...d });
+  }
+  setVehicles(vehicles);   // ← DB write + sync
+  closeModal('m-vehicle');
+  renderAdminFleet();
+}
+function delVehicle(id) {
+  if (!confirm('Delete this vehicle from the fleet?')) return;
+  setVehicles(getVehicles().filter(v => v.id !== id));
+  renderAdminFleet();
+}
+
+// ════════════════════════════════════
+//  MAINTENANCE
+// ════════════════════════════════════
+function openMaintModal(id) {
+  document.getElementById('maintVid').value = id;
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('maintFrom').value = today;
+  document.getElementById('maintTo').value = '';
+  document.getElementById('customMotifInp').value = '';
+  document.getElementById('customMotifGroup').style.display = '';
+  document.querySelectorAll('.motif-opt').forEach(o => { o.classList.remove('on'); o.querySelector('input').checked = false; });
+  const last = document.querySelector('.motif-opt:last-child');
+  last.classList.add('on'); last.querySelector('input').checked = true;
+  openModal('m-maint');
+}
+document.addEventListener('change', e => {
+  if (e.target.name !== 'motif') return;
+  document.querySelectorAll('.motif-opt').forEach(o => o.classList.remove('on'));
+  e.target.closest('.motif-opt').classList.add('on');
+  document.getElementById('customMotifGroup').style.display = e.target.value === 'custom' ? '' : 'none';
+});
+function saveMaint() {
+  const id = document.getElementById('maintVid').value;
+  const checked = document.querySelector('input[name="motif"]:checked');
+  let reason = checked ? checked.value : 'custom';
+  if (reason === 'custom') reason = document.getElementById('customMotifInp').value.trim() || 'Temporarily unavailable';
+  const fr = document.getElementById('maintFrom').value;
+  const to = document.getElementById('maintTo').value;
+  const vehicles = getVehicles();
+  const v = vehicles.find(x => x.id === id);
+  v.maint = { reason, from: fr, to: to || null };
+  setVehicles(vehicles);   // ← DB write + sync
+  closeModal('m-maint');
+  renderAdminFleet();
+}
+function clearMaint() {
+  const id = document.getElementById('maintVid').value;
+  const vehicles = getVehicles();
+  const v = vehicles.find(x => x.id === id);
+  v.maint = null;
+  setVehicles(vehicles);   // ← DB write + sync
+  closeModal('m-maint');
+  renderAdminFleet();
+}
+
+// ════════════════════════════════════
+//  BOOKINGS ADMIN
+// ════════════════════════════════════
+function renderAdminBookings() {
+  const el = document.getElementById('adminBookingsWrap');
+  const bookings = getBookings();
+  if (!bookings.length) { el.innerHTML = `<div class="empty-state"><div class="ei">📋</div><p>No booking requests yet.</p></div>`; return; }
+  el.innerHTML = `<table><thead><tr><th>Ref</th><th>Vehicle</th><th>Customer</th><th>Dates</th><th>Days</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+  ${bookings.map(b => `<tr>
+    <td><span class="tag tag-blue">${b.id}</span></td>
+    <td>${b.vemoji} ${b.vname}</td>
+    <td><strong>${b.name}</strong><br><small style="color:var(--ink4)">${b.city}</small></td>
+    <td>${b.from}<br><small style="color:var(--ink4)">${b.to}</small></td>
+    <td>${b.days}d</td>
+    <td><strong>${b.total.toLocaleString()} MAD</strong></td>
+    <td><span class="tag ${b.status === 'pending' ? 'tag-yellow' : b.status === 'confirmed' ? 'tag-green' : 'tag-red'}">${b.status}</span></td>
+    <td><div class="act-row">
+      <button class="btn" onclick="openBookingDetail('${b.id}')">Details</button>
+      ${b.status === 'pending' ? `<button class="btn btn-s" onclick="confirmBk('${b.id}')">✓</button><button class="btn btn-d" onclick="rejectBk('${b.id}')">✗</button>` : ''}
+    </div></td>
+  </tr>`).join('')}
+  </tbody></table>`;
+}
+
+function openBookingDetail(id) {
+  const b = getBookings().find(x => x.id === id);
+  document.getElementById('bookingDetailWrap').innerHTML = `
+    <div class="info-grid">
+      <div class="info-cell"><div class="info-cell-lbl">Reference</div><div class="info-cell-val">${b.id}</div></div>
+      <div class="info-cell"><div class="info-cell-lbl">Status</div><div class="info-cell-val"><span class="tag ${b.status === 'pending' ? 'tag-yellow' : b.status === 'confirmed' ? 'tag-green' : 'tag-red'}">${b.status}</span></div></div>
+      <div class="info-cell"><div class="info-cell-lbl">Vehicle</div><div class="info-cell-val">${b.vemoji} ${b.vname}</div></div>
+      <div class="info-cell"><div class="info-cell-lbl">Duration</div><div class="info-cell-val">${b.days} day${b.days > 1 ? 's' : ''}</div></div>
+      <div class="info-cell"><div class="info-cell-lbl">From</div><div class="info-cell-val">${b.from}</div></div>
+      <div class="info-cell"><div class="info-cell-lbl">To</div><div class="info-cell-val">${b.to}</div></div>
+      <div class="info-cell"><div class="info-cell-lbl">Total</div><div class="info-cell-val">${b.total.toLocaleString()} MAD</div></div>
+      <div class="info-cell"><div class="info-cell-lbl">Submitted at</div><div class="info-cell-val" style="font-size:0.75rem">${b.at}</div></div>
+    </div>
+    <div style="margin-top:12px;font-family:var(--font-display);font-size:0.8rem;font-weight:800;color:var(--ink4);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px">Customer</div>
+    <div class="info-grid">
+      <div class="info-cell"><div class="info-cell-lbl">Full name</div><div class="info-cell-val">${b.name}</div></div>
+      <div class="info-cell"><div class="info-cell-lbl">City</div><div class="info-cell-val">${b.city}</div></div>
+      <div class="info-cell"><div class="info-cell-lbl">Phone / WhatsApp</div><div class="info-cell-val">${b.phone}</div></div>
+      <div class="info-cell"><div class="info-cell-lbl">Email</div><div class="info-cell-val">${b.email}</div></div>
+      <div class="info-cell"><div class="info-cell-lbl">Card (masked)</div><div class="info-cell-val" style="letter-spacing:2px">${b.card}</div></div>
+      <div class="info-cell"><div class="info-cell-lbl">Expiry</div><div class="info-cell-val">${b.exp}</div></div>
+    </div>`;
+  const aw = document.getElementById('bookingActionWrap');
+  aw.innerHTML = b.status === 'pending'
+    ? `<button class="btn btn-s" style="flex:1" onclick="confirmBk('${b.id}');closeModal('m-booking')">✓ Confirm Booking</button>
+       <button class="btn btn-d" style="flex:1" onclick="rejectBk('${b.id}');closeModal('m-booking')">✗ Reject</button>`
+    : '';
+  openModal('m-booking');
+}
+
+function confirmBk(id) {
+  const bookings = getBookings();
+  bookings.find(x => x.id === id).status = 'confirmed';
+  setBookings(bookings);
+  renderAdminBookings(); renderDash(); refreshBadges();
+}
+function rejectBk(id) {
+  const bookings = getBookings();
+  bookings.find(x => x.id === id).status = 'rejected';
+  setBookings(bookings);
+  renderAdminBookings(); renderDash(); refreshBadges();
+}
+
+// ════════════════════════════════════
+//  NOTIFICATIONS
+// ════════════════════════════════════
+function renderNotifs() {
+  const w = document.getElementById('notifWrap');
+  const notifs = getNotifs();
+  if (!notifs.length) {
+    w.innerHTML = `<div class="empty-state"><div class="ei">🔔</div><p>No notifications yet. Booking requests will appear here.</p></div>`;
+    return;
+  }
+  w.innerHTML = notifs.map(n => `
+    <div class="notif-card ${n.unread ? 'unread' : ''}" onclick="readNotif('${n.id}')">
+      <div class="notif-card-top">
+        <div class="notif-card-title">${n.unread ? '<span style="color:var(--sky)">●</span> ' : ''}${n.title}</div>
+        <div class="notif-card-time">${n.at}</div>
+      </div>
+      <div class="notif-card-body">${n.body}</div>
+      ${n.bid ? `<button class="btn" style="margin-top:8px" onclick="event.stopPropagation();openBookingDetail('${n.bid}')">View full booking →</button>` : ''}
+    </div>`).join('');
+}
+function readNotif(id) {
+  const notifs = getNotifs();
+  const n = notifs.find(x => x.id === id);
+  if (n) n.unread = false;
+  setNotifs(notifs);
+  refreshBadges(); renderNotifs();
+}
+function markAllRead() {
+  const notifs = getNotifs();
+  notifs.forEach(n => n.unread = false);
+  setNotifs(notifs);
+  refreshBadges(); renderNotifs();
+}
+
+// ════════════════════════════════════
+//  MODALS
+// ════════════════════════════════════
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.overlay').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) el.classList.remove('open'); });
+});
+
+// ════════════════════════════════════
+//  INIT
+// ════════════════════════════════════
+applyTheme();
+renderFleet();
+refreshBadges();
+</script>
+</body>
+</html>
